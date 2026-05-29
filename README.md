@@ -14,7 +14,7 @@ prompt**:
 > integration tests on running server. An app to do bonus depreciation and
 > accelerated depreciation on short term rentals.
 
-From that one prompt:
+The initial generation produced:
 
 | Metric | Value |
 |---|---|
@@ -24,14 +24,41 @@ From that one prompt:
 | Lines of Java | **936** |
 | Tests, all passing | **6** |
 | Generation passes to a working, tested server | **1** |
+| Model calls | **7** |
 | Time to generate (single pass) | **~2 minutes** |
 | Tokens consumed (input + output) | **~466K** (~23K of it generated output) |
 | Approx. cost to generate | **~$1.50** |
 
-The file/spec/test counts are the literal content of this repo — count the
-files in `specs/` and `app/src/` yourself. The time, token, and cost figures
-are from one measured generation run; the generative step is non-deterministic,
-so expect modest run-to-run variance.
+The headline numbers above are that first single-pass generation. The repository
+has since gained one more scenario (see **Adding a scenario** below), so it now
+contains **18** specifications and **30** Java files (23 main + 7 test) with
+**7** passing tests — count them in `specs/` and `app/src/` yourself. The time,
+token, and cost figures are from measured runs; the generative step is
+non-deterministic, so expect modest run-to-run variance.
+
+## Adding a scenario without rewriting the app
+
+Later, a new case was added: an investor who **elects out** of bonus
+depreciation under §168(k)(7), so 0% bonus applies and the full short-life basis
+is recovered through accelerated MACRS instead. The only human edit was a single
+new specification file
+(`specs/no-bonus-election-projection.scenario.nlspec.yaml`); the build was then
+re-run, reusing the previous output.
+
+Because the generator diffs against the prior build, it regenerated **only the
+one new test**. The four existing scenario tests and every line of service code
+were left untouched.
+
+| Metric | Full initial build | Adding one scenario |
+|---|---|---|
+| Human edits | 1 prompt | 1 spec file |
+| Model calls | 7 | **1** |
+| Time | ~2 minutes | **~66 seconds** |
+| Tokens (input + output) | ~466K | **~77K** |
+| Approx. cost | ~$1.50 | **~$0.24** |
+
+Incremental changes cost a fraction of a full rebuild because only the seam that
+actually changed is regenerated.
 
 ## Worked scenarios
 
@@ -44,8 +71,9 @@ These are the exact inputs and outputs asserted by the test suite
 | Transient (39-yr) | 2026 | 100% | 39 | $6,410.26 | $120,000.00 | $0.00 | **$126,410.26** |
 | 60% election | 2025 | 60% | 27.5 | $9,090.91 | $72,000.00 | $9,600.00 | **$90,690.91** |
 | 40% transition | 2025 | 40% | 27.5 | $9,090.91 | $48,000.00 | $14,400.00 | **$71,490.91** |
+| Elected out (§168(k)(7)) | 2025 | 0% | 27.5 | $9,090.91 | $0.00 | $24,000.00 | **$33,090.91** |
 
-All four assume a $500,000 real-property basis, a $120,000 qualified short-life
+All five assume a $500,000 real-property basis, a $120,000 qualified short-life
 basis, a 0.5 first-year proration, and a 20% first-year MACRS rate on the
 short-life basis remaining after bonus.
 
@@ -157,7 +185,7 @@ curl http://localhost:8080/depreciation/properties/str-cabin-1/projections
 ## Repository layout
 
 ```
-specs/   17 structured specifications (the input)
+specs/   18 structured specifications (the input)
 app/     the generated Spring Boot service + tests (the output)
 ```
 
