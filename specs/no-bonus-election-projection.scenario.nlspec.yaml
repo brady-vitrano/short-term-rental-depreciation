@@ -1,0 +1,38 @@
+apiVersion: specs/v1
+kind: Scenario
+metadata:
+  name: NoBonusElectionProjection
+  version: 1.0.0
+spec:
+  description: >-
+    A 2025 short-term-rental projection where the caller has elected out of
+    bonus depreciation under section 168(k)(7) for the class of property.
+    With zero bonus, the full qualified short-life basis remains and is
+    recovered through first-year accelerated MACRS.
+  command: CalculateShortTermRentalDepreciation
+  tags: [short-term-rental, no-bonus, accelerated-macrs, election-out]
+  given:
+    projectionId: str-proj-00
+    propertyId: str-cabin-4
+    taxYear: "2025"
+    realPropertyBasis: "500000.00"
+    realPropertyRecoveryYears: "27.5"
+    firstYearProration: "0.5"
+    qualifiedShortLifeBasis: "120000.00"
+    bonusPercentage: "0.0"
+    acceleratedMacrsRate: "0.2"
+  expect:
+    result:
+      projectionId: str-proj-00
+      propertyId: str-cabin-4
+      realPropertyDepreciation: "9090.91"
+      bonusDepreciation: "0.00"
+      remainingShortLifeBasis: "120000.00"
+      acceleratedMacrsDepreciation: "24000.00"
+      totalFirstYearDepreciation: "33090.91"
+    formulas:
+      RealPropertyDepreciation: "9090.9090909"
+      BonusDepreciation: "0.00"
+      RemainingShortLifeBasis: "120000.00"
+      AcceleratedMacrsDepreciation: "24000.00"
+      TotalFirstYearDepreciation: "33090.9090909"
