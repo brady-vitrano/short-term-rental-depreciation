@@ -1,0 +1,75 @@
+apiVersion: specs/v1
+kind: Formula
+metadata:
+  name: TotalFirstYearDepreciation
+  version: 1.0.0
+spec:
+  description: Total first-year projection across real-property straight-line depreciation, bonus depreciation, and accelerated MACRS on remaining short-life basis.
+  inputs:
+    - name: realPropertyBasis
+      type: money
+      required: true
+      min: 0
+    - name: realPropertyRecoveryYears
+      type: decimal
+      required: true
+      min: 1
+    - name: firstYearProration
+      type: decimal
+      required: true
+      min: 0
+      max: 1
+    - name: qualifiedShortLifeBasis
+      type: money
+      required: true
+      min: 0
+    - name: bonusPercentage
+      type: decimal
+      required: true
+      min: 0
+      max: 1
+    - name: acceleratedMacrsRate
+      type: decimal
+      required: true
+      min: 0
+      max: 1
+  output:
+    name: result
+    type: money
+  dependsOn:
+    - asset: DepreciationTaxRuleBaseline2026
+  body:
+    kind: expression
+    expression: (realPropertyBasis / realPropertyRecoveryYears * firstYearProration) + (qualifiedShortLifeBasis * bonusPercentage) + (qualifiedShortLifeBasis * (1 - bonusPercentage) * acceleratedMacrsRate)
+  testCases:
+    - name: full-bonus-residential-half-year
+      inputs:
+        realPropertyBasis: 500000
+        realPropertyRecoveryYears: 27.5
+        firstYearProration: 0.5
+        qualifiedShortLifeBasis: 120000
+        bonusPercentage: 1.0
+        acceleratedMacrsRate: 0.2
+      expected: 129090.9090909
+      tolerance: 0.0001
+    - name: forty-percent-bonus-plus-five-year-macrs
+      inputs:
+        realPropertyBasis: 500000
+        realPropertyRecoveryYears: 27.5
+        firstYearProration: 0.5
+        qualifiedShortLifeBasis: 120000
+        bonusPercentage: 0.4
+        acceleratedMacrsRate: 0.2
+      expected: 71490.9090909
+      tolerance: 0.0001
+    - name: sixty-percent-bonus-plus-five-year-macrs
+      inputs:
+        realPropertyBasis: 500000
+        realPropertyRecoveryYears: 27.5
+        firstYearProration: 0.5
+        qualifiedShortLifeBasis: 120000
+        bonusPercentage: 0.6
+        acceleratedMacrsRate: 0.2
+      expected: 90690.9090909
+      tolerance: 0.0001
+

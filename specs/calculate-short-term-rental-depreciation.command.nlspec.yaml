@@ -1,0 +1,89 @@
+apiVersion: specs/v1
+kind: Command
+metadata:
+  name: CalculateShortTermRentalDepreciation
+  version: 1.0.0
+spec:
+  intent: >-
+    Calculate a first-year depreciation projection for a short-term rental after
+    the caller has reviewed asset classification, eligibility, and applicable
+    recovery-period assumptions.
+  issuedBy:
+    - ShortTermRentalInvestor
+  endpoint:
+    path: /depreciation/short-term-rental-projections
+  inputs:
+    projectionId:
+      type: string
+      required: true
+    propertyId:
+      type: string
+      required: true
+    taxYear:
+      type: string
+      required: true
+      pattern: "^[0-9]{4}$"
+    realPropertyBasis:
+      type: money
+      required: true
+      min: 0
+    realPropertyRecoveryYears:
+      type: decimal
+      required: true
+      min: 1
+    firstYearProration:
+      type: decimal
+      required: true
+      min: 0
+      max: 1
+    qualifiedShortLifeBasis:
+      type: money
+      required: true
+      min: 0
+    bonusPercentage:
+      type: decimal
+      required: true
+      min: 0
+      max: 1
+    acceleratedMacrsRate:
+      type: decimal
+      required: true
+      min: 0
+      max: 1
+  returns: DepreciationProjection
+  requires:
+    - DepreciationProjectionRepository
+  sets:
+    - field: DepreciationProjection.projectionId
+      value: projectionId
+    - field: DepreciationProjection.propertyId
+      value: propertyId
+    - field: DepreciationProjection.taxYear
+      value: taxYear
+    - field: DepreciationProjection.realPropertyBasis
+      value: realPropertyBasis
+    - field: DepreciationProjection.realPropertyRecoveryYears
+      value: realPropertyRecoveryYears
+    - field: DepreciationProjection.firstYearProration
+      value: firstYearProration
+    - field: DepreciationProjection.qualifiedShortLifeBasis
+      value: qualifiedShortLifeBasis
+    - field: DepreciationProjection.bonusPercentage
+      value: bonusPercentage
+    - field: DepreciationProjection.acceleratedMacrsRate
+      value: acceleratedMacrsRate
+    - field: DepreciationProjection.realPropertyDepreciation
+      value: RealPropertyDepreciation(realPropertyBasis, realPropertyRecoveryYears, firstYearProration)
+    - field: DepreciationProjection.bonusDepreciation
+      value: BonusDepreciation(qualifiedShortLifeBasis, bonusPercentage)
+    - field: DepreciationProjection.remainingShortLifeBasis
+      value: RemainingShortLifeBasis(qualifiedShortLifeBasis, bonusPercentage)
+    - field: DepreciationProjection.acceleratedMacrsDepreciation
+      value: AcceleratedMacrsDepreciation(qualifiedShortLifeBasis, bonusPercentage, acceleratedMacrsRate)
+    - field: DepreciationProjection.totalFirstYearDepreciation
+      value: TotalFirstYearDepreciation(realPropertyBasis, realPropertyRecoveryYears, firstYearProration, qualifiedShortLifeBasis, bonusPercentage, acceleratedMacrsRate)
+  rules:
+    - Land is not depreciable and must be excluded before realPropertyBasis is supplied.
+    - The caller must supply reviewed recovery years, proration, bonus percentage, and MACRS rate.
+    - The app calculates projection arithmetic only and does not decide tax eligibility.
+

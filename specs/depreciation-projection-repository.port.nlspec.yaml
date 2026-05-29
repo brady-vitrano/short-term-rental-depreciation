@@ -1,0 +1,25 @@
+apiVersion: specs/v1
+kind: Port
+metadata:
+  name: DepreciationProjectionRepository
+  version: 1.0.0
+spec:
+  description: Persistence boundary for calculated depreciation projections.
+  backedBy: DepreciationProjectionStore
+  operations:
+    - name: saveProjection
+      returns: DepreciationProjection
+      params:
+        - name: projection
+          type: DepreciationProjection
+    - name: findProjection
+      returns: DepreciationProjection
+      params:
+        - name: projectionId
+          type: string
+    - name: listByProperty
+      returns: list<DepreciationProjection>
+      params:
+        - name: propertyId
+          type: string
+

@@ -1,0 +1,42 @@
+apiVersion: specs/v1
+kind: Scenario
+metadata:
+  name: Transient39YearStrProjection
+  version: 1.0.0
+spec:
+  description: >-
+    A 2026 short-term-rental projection where the caller has confirmed the
+    property is transient lodging under IRS Publication 527 (average customer
+    use of 7 days or less, or otherwise failing the "dwelling unit" test of
+    section 168(e)(2)). Real property therefore depreciates on a 39-year
+    nonresidential schedule. The caller has also confirmed 100 percent bonus
+    depreciation eligibility for qualified short-life components under section
+    168(k) as amended by the One, Big, Beautiful Bill for property acquired
+    after January 19, 2025.
+  command: CalculateShortTermRentalDepreciation
+  tags: [short-term-rental, transient, nonresidential, bonus-depreciation, full-bonus]
+  given:
+    projectionId: str-proj-39yr
+    propertyId: str-cabin-2
+    taxYear: "2026"
+    realPropertyBasis: "500000.00"
+    realPropertyRecoveryYears: "39"
+    firstYearProration: "0.5"
+    qualifiedShortLifeBasis: "120000.00"
+    bonusPercentage: "1.0"
+    acceleratedMacrsRate: "0.2"
+  expect:
+    result:
+      projectionId: str-proj-39yr
+      propertyId: str-cabin-2
+      realPropertyDepreciation: "6410.26"
+      bonusDepreciation: "120000.00"
+      remainingShortLifeBasis: "0.00"
+      acceleratedMacrsDepreciation: "0.00"
+      totalFirstYearDepreciation: "126410.26"
+    formulas:
+      RealPropertyDepreciation: "6410.2564102"
+      BonusDepreciation: "120000.00"
+      RemainingShortLifeBasis: "0.00"
+      AcceleratedMacrsDepreciation: "0.00"
+      TotalFirstYearDepreciation: "126410.2564102"

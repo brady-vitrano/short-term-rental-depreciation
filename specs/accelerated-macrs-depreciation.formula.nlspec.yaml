@@ -1,0 +1,50 @@
+apiVersion: specs/v1
+kind: Formula
+metadata:
+  name: AcceleratedMacrsDepreciation
+  version: 1.0.0
+spec:
+  description: First-year accelerated MACRS depreciation on the short-life basis remaining after bonus depreciation.
+  inputs:
+    - name: qualifiedShortLifeBasis
+      type: money
+      required: true
+      min: 0
+    - name: bonusPercentage
+      type: decimal
+      required: true
+      min: 0
+      max: 1
+    - name: acceleratedMacrsRate
+      type: decimal
+      required: true
+      min: 0
+      max: 1
+  output:
+    name: result
+    type: money
+  dependsOn:
+    - asset: DepreciationTaxRuleBaseline2026
+  body:
+    kind: expression
+    expression: qualifiedShortLifeBasis * (1 - bonusPercentage) * acceleratedMacrsRate
+  testCases:
+    - name: zero-after-full-bonus
+      inputs:
+        qualifiedShortLifeBasis: 120000
+        bonusPercentage: 1.0
+        acceleratedMacrsRate: 0.2
+      expected: 0
+    - name: five-year-half-year-remaining-basis-after-forty-percent-bonus
+      inputs:
+        qualifiedShortLifeBasis: 120000
+        bonusPercentage: 0.4
+        acceleratedMacrsRate: 0.2
+      expected: 14400
+    - name: five-year-half-year-remaining-basis-after-sixty-percent-bonus
+      inputs:
+        qualifiedShortLifeBasis: 120000
+        bonusPercentage: 0.6
+        acceleratedMacrsRate: 0.2
+      expected: 9600
+

@@ -1,0 +1,40 @@
+apiVersion: specs/v1
+kind: Formula
+metadata:
+  name: RemainingShortLifeBasis
+  version: 1.0.0
+spec:
+  description: Short-life component basis remaining after additional first-year depreciation.
+  inputs:
+    - name: qualifiedShortLifeBasis
+      type: money
+      required: true
+      min: 0
+    - name: bonusPercentage
+      type: decimal
+      required: true
+      min: 0
+      max: 1
+  output:
+    name: result
+    type: money
+  body:
+    kind: expression
+    expression: qualifiedShortLifeBasis * (1 - bonusPercentage)
+  testCases:
+    - name: no-basis-after-full-bonus
+      inputs:
+        qualifiedShortLifeBasis: 120000
+        bonusPercentage: 1.0
+      expected: 0
+    - name: sixty-percent-basis-after-forty-percent-bonus
+      inputs:
+        qualifiedShortLifeBasis: 120000
+        bonusPercentage: 0.4
+      expected: 72000
+    - name: forty-percent-basis-after-sixty-percent-bonus
+      inputs:
+        qualifiedShortLifeBasis: 120000
+        bonusPercentage: 0.6
+      expected: 48000
+

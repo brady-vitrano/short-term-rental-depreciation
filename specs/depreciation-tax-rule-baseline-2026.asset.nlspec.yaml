@@ -1,0 +1,38 @@
+apiVersion: specs/v1
+kind: Asset
+metadata:
+  name: DepreciationTaxRuleBaseline2026
+  version: "2026.1"
+spec:
+  description: >-
+    Reference constants used to author the short-term-rental depreciation examples.
+    The generated command still receives rates and recovery periods as explicit
+    reviewed inputs so classification and eligibility remain outside the app.
+  mediaType: application/vnd.dataset+csv
+  schema:
+    kind: table
+    columns:
+      - name: key
+        type: string
+        primaryKey: true
+      - name: value
+        type: decimal
+      - name: source
+        type: string
+    indexBy: [key]
+  source:
+    kind: inline
+    text: |
+      key,value,source
+      bonusPercentAfter20250119,1.00,IRS-Notice-2026-11-Section-3
+      transitionElectionPercent,0.40,IRS-Notice-2026-11-Section-4-03
+      longerProductionPeriodElectionPercent,0.60,IRS-Notice-2026-11-Section-4-03
+      residentialRentalGdsYears,27.5,IRS-Pub-946-Table-A-6
+      nonresidentialRealPropertyGdsYears,39,IRS-Pub-946-Table-A-7
+      fiveYearHalfYearRate,0.20,IRS-Pub-946-Appendix-A-Table-A-1
+      sevenYearHalfYearRate,0.1429,IRS-Pub-946-Appendix-A-Table-A-1
+      fifteenYearHalfYearRate,0.05,IRS-Pub-946-Appendix-A-Table-A-1
+  compliance:
+    notes:
+      - Not legal or tax advice.
+      - Taxpayer eligibility and asset classification must be reviewed outside this projection.

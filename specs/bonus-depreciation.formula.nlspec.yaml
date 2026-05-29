@@ -1,0 +1,42 @@
+apiVersion: specs/v1
+kind: Formula
+metadata:
+  name: BonusDepreciation
+  version: 1.0.0
+spec:
+  description: Additional first-year depreciation on caller-confirmed qualified short-life basis.
+  inputs:
+    - name: qualifiedShortLifeBasis
+      type: money
+      required: true
+      min: 0
+    - name: bonusPercentage
+      type: decimal
+      required: true
+      min: 0
+      max: 1
+  output:
+    name: result
+    type: money
+  dependsOn:
+    - asset: DepreciationTaxRuleBaseline2026
+  body:
+    kind: expression
+    expression: qualifiedShortLifeBasis * bonusPercentage
+  testCases:
+    - name: one-hundred-percent-bonus
+      inputs:
+        qualifiedShortLifeBasis: 120000
+        bonusPercentage: 1.0
+      expected: 120000
+    - name: forty-percent-transition-bonus
+      inputs:
+        qualifiedShortLifeBasis: 120000
+        bonusPercentage: 0.4
+      expected: 48000
+    - name: sixty-percent-longer-production-period-or-aircraft-election
+      inputs:
+        qualifiedShortLifeBasis: 120000
+        bonusPercentage: 0.6
+      expected: 72000
+

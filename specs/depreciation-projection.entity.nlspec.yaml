@@ -1,0 +1,70 @@
+apiVersion: specs/v1
+kind: Entity
+metadata:
+  name: DepreciationProjection
+  version: 1.0.0
+spec:
+  description: First-year depreciation projection for a short-term rental under reviewed tax assumptions.
+  identity: true
+  identityField: projectionId
+  fields:
+    - name: projectionId
+      type: string
+      required: true
+    - name: propertyId
+      type: string
+      required: true
+    - name: taxYear
+      type: string
+      required: true
+    - name: realPropertyBasis
+      type: money
+      required: true
+      min: 0
+    - name: realPropertyRecoveryYears
+      type: decimal
+      required: true
+      min: 1
+    - name: firstYearProration
+      type: decimal
+      required: true
+      min: 0
+      max: 1
+    - name: qualifiedShortLifeBasis
+      type: money
+      required: true
+      min: 0
+    - name: bonusPercentage
+      type: decimal
+      required: true
+      min: 0
+      max: 1
+    - name: acceleratedMacrsRate
+      type: decimal
+      required: true
+      min: 0
+      max: 1
+    - name: realPropertyDepreciation
+      type: money
+      required: true
+      min: 0
+    - name: bonusDepreciation
+      type: money
+      required: true
+      min: 0
+    - name: remainingShortLifeBasis
+      type: money
+      required: true
+      min: 0
+    - name: acceleratedMacrsDepreciation
+      type: money
+      required: true
+      min: 0
+    - name: totalFirstYearDepreciation
+      type: money
+      required: true
+      min: 0
+  invariants:
+    - Land value is excluded before realPropertyBasis is supplied.
+    - bonusPercentage and acceleratedMacrsRate are reviewed assumptions, not app-determined eligibility decisions.
+

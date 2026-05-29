@@ -1,0 +1,38 @@
+apiVersion: specs/v1
+kind: Scenario
+metadata:
+  name: FullBonusStrProjection
+  version: 1.0.0
+spec:
+  description: >-
+    A 2026 short-term-rental projection where the caller has confirmed 100
+    percent bonus depreciation for qualified short-life property acquired after
+    January 19, 2025.
+  command: CalculateShortTermRentalDepreciation
+  tags: [short-term-rental, bonus-depreciation, full-bonus]
+  given:
+    projectionId: str-proj-100
+    propertyId: str-cabin-1
+    taxYear: "2026"
+    realPropertyBasis: "500000.00"
+    realPropertyRecoveryYears: "27.5"
+    firstYearProration: "0.5"
+    qualifiedShortLifeBasis: "120000.00"
+    bonusPercentage: "1.0"
+    acceleratedMacrsRate: "0.2"
+  expect:
+    result:
+      projectionId: str-proj-100
+      propertyId: str-cabin-1
+      realPropertyDepreciation: "9090.91"
+      bonusDepreciation: "120000.00"
+      remainingShortLifeBasis: "0.00"
+      acceleratedMacrsDepreciation: "0.00"
+      totalFirstYearDepreciation: "129090.91"
+    formulas:
+      RealPropertyDepreciation: "9090.9090909"
+      BonusDepreciation: "120000.00"
+      RemainingShortLifeBasis: "0.00"
+      AcceleratedMacrsDepreciation: "0.00"
+      TotalFirstYearDepreciation: "129090.9090909"
+

@@ -1,0 +1,11 @@
+apiVersion: specs/v1
+kind: Resource
+metadata:
+  name: DepreciationProjectionStore
+  version: 1.0.0
+spec:
+  description: Volatile local store for generated Spring runtime tests.
+  kind: database
+  provider: in-memory
+  version: "1"
+

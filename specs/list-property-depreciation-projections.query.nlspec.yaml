@@ -1,0 +1,20 @@
+apiVersion: specs/v1
+kind: Query
+metadata:
+  name: ListPropertyDepreciationProjections
+  version: 1.0.0
+spec:
+  intent: List depreciation projections calculated for a property.
+  endpoint:
+    path: /depreciation/properties/{propertyId}/projections
+  inputs:
+    propertyId:
+      type: string
+      required: true
+  returns: list<DepreciationProjection>
+  reads:
+    port: DepreciationProjectionRepository
+    operation: listByProperty
+    arguments:
+      propertyId: propertyId
+

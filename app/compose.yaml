@@ -1,0 +1,11 @@
+name: strdepreciation
+
+services:
+  app:
+    build:
+      context: .
+    image: ${APP_IMAGE:-strdepreciation:local}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      SERVER_PORT: "8080"

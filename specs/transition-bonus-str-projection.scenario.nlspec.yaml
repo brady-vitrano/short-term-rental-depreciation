@@ -1,0 +1,38 @@
+apiVersion: specs/v1
+kind: Scenario
+metadata:
+  name: TransitionBonusStrProjection
+  version: 1.0.0
+spec:
+  description: >-
+    A transition projection where the caller supplies a 40 percent bonus
+    assumption and a 20 percent first-year MACRS rate on remaining 5-year
+    property basis.
+  command: CalculateShortTermRentalDepreciation
+  tags: [short-term-rental, bonus-depreciation, accelerated-macrs]
+  given:
+    projectionId: str-proj-40
+    propertyId: str-cabin-1
+    taxYear: "2025"
+    realPropertyBasis: "500000.00"
+    realPropertyRecoveryYears: "27.5"
+    firstYearProration: "0.5"
+    qualifiedShortLifeBasis: "120000.00"
+    bonusPercentage: "0.4"
+    acceleratedMacrsRate: "0.2"
+  expect:
+    result:
+      projectionId: str-proj-40
+      propertyId: str-cabin-1
+      realPropertyDepreciation: "9090.91"
+      bonusDepreciation: "48000.00"
+      remainingShortLifeBasis: "72000.00"
+      acceleratedMacrsDepreciation: "14400.00"
+      totalFirstYearDepreciation: "71490.91"
+    formulas:
+      RealPropertyDepreciation: "9090.9090909"
+      BonusDepreciation: "48000.00"
+      RemainingShortLifeBasis: "72000.00"
+      AcceleratedMacrsDepreciation: "14400.00"
+      TotalFirstYearDepreciation: "71490.9090909"
+

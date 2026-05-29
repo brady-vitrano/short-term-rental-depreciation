@@ -1,0 +1,20 @@
+apiVersion: specs/v1
+kind: Query
+metadata:
+  name: GetDepreciationProjection
+  version: 1.0.0
+spec:
+  intent: Return a previously calculated short-term-rental depreciation projection.
+  endpoint:
+    path: /depreciation/projections/{projectionId}
+  inputs:
+    projectionId:
+      type: string
+      required: true
+  returns: DepreciationProjection
+  reads:
+    port: DepreciationProjectionRepository
+    operation: findProjection
+    arguments:
+      projectionId: projectionId
+

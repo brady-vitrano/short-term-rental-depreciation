@@ -1,0 +1,11 @@
+apiVersion: specs/v1
+kind: Actor
+metadata:
+  name: ShortTermRentalInvestor
+  version: 1.0.0
+spec:
+  kind: human
+  description: Investor or tax preparer modeling reviewed depreciation assumptions for an income-producing short-term rental.
+  issues:
+    - CalculateShortTermRentalDepreciation
+

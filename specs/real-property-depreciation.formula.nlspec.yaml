@@ -1,0 +1,45 @@
+apiVersion: specs/v1
+kind: Formula
+metadata:
+  name: RealPropertyDepreciation
+  version: 1.0.0
+spec:
+  description: Straight-line real-property depreciation for the first tax year after caller-supplied proration.
+  inputs:
+    - name: realPropertyBasis
+      type: money
+      required: true
+      min: 0
+    - name: realPropertyRecoveryYears
+      type: decimal
+      required: true
+      min: 1
+    - name: firstYearProration
+      type: decimal
+      required: true
+      min: 0
+      max: 1
+  output:
+    name: result
+    type: money
+  dependsOn:
+    - asset: DepreciationTaxRuleBaseline2026
+  body:
+    kind: expression
+    expression: realPropertyBasis / realPropertyRecoveryYears * firstYearProration
+  testCases:
+    - name: residential-half-year-projection
+      inputs:
+        realPropertyBasis: 500000
+        realPropertyRecoveryYears: 27.5
+        firstYearProration: 0.5
+      expected: 9090.9090909
+      tolerance: 0.0001
+    - name: nonresidential-full-year-projection
+      inputs:
+        realPropertyBasis: 500000
+        realPropertyRecoveryYears: 39
+        firstYearProration: 1
+      expected: 12820.5128205
+      tolerance: 0.0001
+
